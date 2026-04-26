@@ -66,7 +66,7 @@ const HomePage = () => {
           <div className='bg-blue-400 px-4 py-2 rounded-full'
            
           >
-            <span className=' text-white'>{user?.username.slice(0,1)[0]}</span>
+            <span className=' text-white'>{user?.username?.slice(0,1)[0]}</span>
           </div>
         </div>
 

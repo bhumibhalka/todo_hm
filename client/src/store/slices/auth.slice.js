@@ -45,6 +45,16 @@ export const logout = createAsyncThunk("logout", async(_, thunkAPI) => {
   }
 })
 
+export const registerWithGoogle = createAsyncThunk("registerWithGoogle", async(credential, thunkAPI) => {
+  try {
+    const res = await axiosInstance.post("/auth/google", {credential})
+    return res?.data;
+  } catch (error) {
+    toast.error(error?.response?.error?.message || 'Failed to login with google');
+    return thunkAPI.rejectWithValue(error?.response?.data?.message)
+  }
+})
+
 const authSlice = createSlice({
   name: "auth",
   initialState: {
@@ -94,6 +104,16 @@ const authSlice = createSlice({
    .addCase(logout.rejected, (state) => {
     state.loading = false;
    })
+   .addCase(registerWithGoogle.pending, (state) => {
+  state.loading = true;
+})
+.addCase(registerWithGoogle.fulfilled, (state, action) => {
+  state.loading = false;
+  state.user = action.payload;
+})
+.addCase(registerWithGoogle.rejected, (state) => {
+  state.loading = false;
+})
    }
 })
 

@@ -2,7 +2,8 @@ import React from 'react'
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux'
 import { Link } from 'react-router-dom';
-import { login } from '../../store/slices/auth.slice';
+import { login, registerWithGoogle } from '../../store/slices/auth.slice';
+import { useEffect } from 'react';
 
 const Login = () => {
 
@@ -18,6 +19,33 @@ const Login = () => {
     e.preventDefault();
     dispatch(login(formData))
   }
+
+    const handleCredentiallLogin =(response) => {
+    dispatch(registerWithGoogle(response.credential))
+  }
+
+
+   useEffect(()=> {
+  const interval = setInterval(() => {
+    if (window.google) {
+      clearInterval(interval);
+
+      window.google.accounts.id.initialize({
+        client_id: "913448502477-j2p5eirrba6danfaetrsg94bksavg89p.apps.googleusercontent.com",
+        callback: handleCredentiallLogin
+      });
+
+      window.google.accounts.id.renderButton(
+        document.getElementById("googleSignInDive"),
+        { theme: "outline", size: "large" }
+      );
+    }
+  }, 100);
+    return () => clearInterval(interval);
+}, []);
+
+
+
 
   return (
     <div className='bg-black/50 h-screen flex items-center justify-center'>
@@ -35,7 +63,9 @@ const Login = () => {
       <form className='space-y-4'
       onSubmit={handleSubmit}
       >
-        
+         
+           <div id='googleSignInDive'></div>
+
           <div className='space-y-1'>
             <label className='label block'>Email <sup>*</sup></label>
             <input 

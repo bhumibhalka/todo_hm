@@ -1,8 +1,9 @@
 import React from 'react'
 import { Link, useNavigate } from 'react-router-dom';
-import { register } from '../../store/slices/auth.slice';
+import { register, registerWithGoogle } from '../../store/slices/auth.slice';
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useEffect } from 'react';
 
 const Register = () => {
 
@@ -22,6 +23,33 @@ const Register = () => {
     dispatch(register(formData))
   }
 
+  const handleCredentialRegister = (response) => {
+      dispatch(registerWithGoogle(response.credential))
+    }
+
+
+   useEffect(()=> {
+  const interval = setInterval(() => {
+    if (window.google) {
+      clearInterval(interval);
+
+      window.google.accounts.id.initialize({
+        client_id: "913448502477-j2p5eirrba6danfaetrsg94bksavg89p.apps.googleusercontent.com",
+        callback: handleCredentialRegister
+      });
+
+      window.google.accounts.id.renderButton(
+        document.getElementById("googleSignInDiv"),
+        { theme: "outline", size: "large" }
+      );
+    }
+  }, 100);
+
+  return () => clearInterval(interval);
+}, []);
+
+
+
   return (
     <div className='bg-black/50 h-screen flex items-center justify-center'>
       
@@ -38,6 +66,8 @@ const Register = () => {
       <form className='space-y-4'
       onSubmit={handleSubmit}
       >
+            <div id='googleSignInDiv'></div>
+
            <div className='space-y-1'>
             <label className='label block'>Name <sup>*</sup></label>
             <input 
