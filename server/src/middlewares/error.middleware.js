@@ -21,13 +21,13 @@ class ErrorHandler extends Error {
 // }
 
 export const errorMiddleware = (err, req, res, next) => {
-  // This prints the REAL error to your terminal window
-  console.error("ACTUAL ERROR:", err.name, err.message);
-  console.error(err.stack); 
+
+  // console.error("ACTUAL ERROR:", err.name, err.message);
+  // console.error(err.stack); 
 
   res.status(err.statusCode || 500).json({
     success: false,
-    message: err.message, // This will change "System error" to the real reason
+    message: err.message,
     stack: err.stack      // This will show exactly which file/line failed
   });
 };

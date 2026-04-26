@@ -4,6 +4,47 @@ import { asyncHandler } from "../middlewares/asyncHandler.middleware.js";
 import ErrorHandler from "../middlewares/error.middleware.js";
 import User from "../models/user.model.js";
 
+import { OAuth2Client } from "google-auth-library";
+
+const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+
+export const googleAuth = asyncHandler(async (req, res, next) => {
+  const { credential } = req.body;
+
+  const ticket = await client.verifyIdToken({
+    idToken: credential,
+    audience: process.env.GOOGLE_CLIENT_ID,
+  });
+
+  const payload = ticket.getPayload();
+
+  const { email, name, picture } = payload;
+
+  let user = await User.findOne({ email });
+
+  if (!user) {
+    user = await User.create({
+      username: name,
+      email,
+      password: Math.random().toString(36), // dummy password
+      avatar: {
+        url: picture,
+      },
+    });
+  }
+
+  const token = generateToken(user._id);
+
+  res.cookie("token", token, {
+    httpOnly: true,
+    sameSite: "strict",
+    secure: ENV.NODE_ENV === "production",
+  }).json({
+    success: true,
+    user,
+  });
+});
+
 export const register = asyncHandler(async(req,res,next)=> {
     console.log("REGISTER HIT"); // add this
   const {username, email, password, role} = req.body;

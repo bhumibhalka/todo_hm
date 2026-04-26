@@ -16,12 +16,12 @@ const AddTodo = () => {
     dispatch(toggleAddTodoModal())
   }
 
-  //  const handleSubmit = () => {
-  //     if(!text.trim()) return
-  //     dispatch(addTodo(text))
-  //     closeModal();
-  //     setText('')
-  //   }
+   const handleSubmit = () => {
+      if(!text.trim()) return
+      dispatch(addTodo(text))
+      closeModal();
+      setText('')
+    }
 
   return (
     <div

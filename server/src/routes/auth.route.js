@@ -1,5 +1,5 @@
 import express from 'express';
-import { getUser, login, logout, register } from '../controllers/auth.controller.js';
+import { getUser, googleAuth, login, logout, register } from '../controllers/auth.controller.js';
 import { isAuthenticated } from '../middlewares/auth.middleware.js';
 
 const router = express.Router();
@@ -25,6 +25,8 @@ router.get(
   isAuthenticated,
   logout,
 )
+
+router.post("/google", googleAuth);
 
 export default router;
 
