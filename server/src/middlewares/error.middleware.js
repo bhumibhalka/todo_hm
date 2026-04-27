@@ -22,7 +22,7 @@ class ErrorHandler extends Error {
 
 export const errorMiddleware = (err, req, res, next) => {
 
-  // console.error("ACTUAL ERROR:", err.name, err.message);
+  // console.error(" ERROR:", err.name, err.message);
   // console.error(err.stack); 
 
   res.status(err.statusCode || 500).json({
