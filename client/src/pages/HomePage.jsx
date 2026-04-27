@@ -90,7 +90,7 @@ const HomePage = () => {
             <select
             value={filterCategory}
             onChange={(e) => setFilteredCatgeory(e.target.value)}
-            className=' bg-blue-500 text-white py-1.5  rounded'>
+            className=' bg-blue-500 text-white py-1.5  rounded focus:outline-none'>
               <option value="all">All</option>
               <option value="completed">Completed</option>
               <option value="overdue">Overdue</option>
